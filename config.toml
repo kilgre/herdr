@@ -6,7 +6,7 @@ delivery = "herdr"
 show_agent_labels_on_pane_borders = true
 agent_panel_sort = "spaces"
 
-status_indicators = "symbols"
+status_indicators = "dots"
 [keys]
 last_pane = "prefix+l"
 # nvim herdr navigation
@@ -77,5 +77,5 @@ command = "local.vim-navigator.right"
 description = "Vim-aware pane right"
 
 [theme]
-name = "catppuccin-latte"
+name = "catppuccin"
 auto_switch = false
