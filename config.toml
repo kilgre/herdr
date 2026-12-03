@@ -1,12 +1,14 @@
 onboarding = false
-[ui.toast]
-delivery = "herdr"
 
 [ui]
 show_agent_labels_on_pane_borders = true
 agent_panel_sort = "spaces"
-
 status_indicators = "dots"
+
+[ui.toast]
+delivery = "herdr"
+delay_seconds = 3
+
 [keys]
 last_pane = "prefix+l"
 # nvim herdr navigation
@@ -15,8 +17,6 @@ focus_pane_left = ""
 focus_pane_down = ""
 focus_pane_up = ""
 focus_pane_right = ""
-
-
 # end nvim herdr navigation
 
 # tmux-style pane splits: % = side-by-side, " = stacked
@@ -75,7 +75,8 @@ key = "ctrl+l"
 type = "plugin_action"
 command = "local.vim-navigator.right"
 description = "Vim-aware pane right"
+# end nvim herdr navigation
 
 [theme]
-name = "catppuccin"
+name = "catppuccin-latte"
 auto_switch = false

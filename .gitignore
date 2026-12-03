@@ -1,21 +1,9 @@
-# Everything here is regenerated locally by herdr — only config.toml is portable.
-
-# Runtime logs
-*.log
-
-# Unix domain sockets
-*.sock
-
-# Plugin registry lock (empty, process-coordination only)
-.plugins.lock
-
-# Installed-plugin registry: absolute local paths + machine-specific hash
-# suffixes, rebuilt by `herdr plugin install` / `herdr plugin link`. See
-# README.md for the commands to reproduce it on a new machine.
-plugins.json
-
-# Live session/layout snapshot (open workspaces, tabs, panes, cwds).
-session.json
-
-# Installed plugin sources, builds, and per-plugin state/config directories.
-plugins/
+# Allowlist: herdr writes lots of machine-local runtime state into this
+# directory (logs, sockets, session.json + session-snapshots/, plugins.json,
+# plugins/, release-notes.json, ...). Ignore everything, then opt back in to
+# the handful of files that are actually portable config/docs.
+*
+!.gitignore
+!config.toml
+!README.md
+!LAST-TAB-PLUGIN.md
