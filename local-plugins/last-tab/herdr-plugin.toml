@@ -1,0 +1,20 @@
+id = "local.last-tab"
+name = "Last Tab (workspace-scoped)"
+version = "0.1.0"
+min_herdr_version = "0.9.0"
+description = "tmux-style last-window: toggle to the previously focused tab in the current workspace only."
+platforms = ["linux", "macos"]
+
+[[actions]]
+id = "toggle"
+title = "Last tab in workspace"
+contexts = ["global", "tab", "pane"]
+command = ["bin/herdr-last-tab", "toggle"]
+
+[[events]]
+on = "tab.focused"
+command = ["bin/herdr-last-tab", "focused"]
+
+[[events]]
+on = "tab.closed"
+command = ["bin/herdr-last-tab", "closed"]

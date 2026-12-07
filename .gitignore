@@ -7,3 +7,5 @@
 !config.toml
 !README.md
 !LAST-TAB-PLUGIN.md
+!local-plugins/
+!local-plugins/**

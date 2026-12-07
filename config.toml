@@ -10,7 +10,9 @@ delivery = "herdr"
 delay_seconds = 3
 
 [keys]
-last_pane = "prefix+l"
+# prefix+l is the local.last-tab plugin below (tmux-style last-window, within
+# the current workspace); herdr's native last_pane is left unbound.
+last_pane = ""
 # nvim herdr navigation
 # https://github.com/bojackduy/nvim-herdr-navigation
 focus_pane_left = ""
@@ -50,6 +52,14 @@ type = "plugin_action"
 command = "third774.last-workspace.toggle"
 description = "last workspace"
 # end last workspace keybind
+
+# last tab within the current workspace (tmux-style): local-plugins/last-tab
+[[keys.command]]
+key = "prefix+l"
+type = "plugin_action"
+command = "local.last-tab.toggle"
+description = "last tab (this workspace)"
+# end last tab keybind
 
 # nvim herdr navigation
 [[keys.command]]

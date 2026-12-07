@@ -1,7 +1,7 @@
 # herdr config
 
 Personal [herdr](https://herdr.dev) config, tracked so it can be pulled down
-onto other machines. Only `config.toml` is version-controlled — everything
+onto other machines. Only `config.toml` and `local-plugins/` are version-controlled — everything
 else in this directory (`plugins.json`, `session.json`, `*.log`, `*.sock`,
 `plugins/`) is regenerated locally by herdr and is gitignored. See
 `.gitignore` for the full list.
@@ -33,6 +33,13 @@ else in this directory (`plugins.json`, `session.json`, `*.log`, `*.sock`,
      --ref 8b55ebf15deaa52b49ff1c2500aab0c19c729420
    ```
 
+   Link the in-repo last-tab plugin (`prefix+l`; plain Python 3, no build
+   step) -> plugin id "local.last-tab":
+
+   ```bash
+   herdr plugin link ~/.config/herdr/local-plugins/last-tab
+   ```
+
    The `--ref` pins are optional (drop them to track each plugin's latest
    default branch instead of this exact known-working commit).
 
@@ -61,10 +68,12 @@ else in this directory (`plugins.json`, `session.json`, `*.log`, `*.sock`,
   `prefix+"` for splits, `prefix+(`/`prefix+)` for workspace navigation,
   `prefix+comma` to rename a tab, `prefix+shift+1..9` to jump straight to
   agent 1-9, etc.) — read the file's inline comments for the full picture.
-- `last_pane` (`prefix+l`) is intentionally global (jumps across workspaces),
-  not scoped to the current tab — herdr has no config option or plugin-level
-  primitive to scope it, so this is a known, accepted limitation rather than
-  a bug.
+- `prefix+l` toggles to the previously focused **tab in the current
+  workspace**, like tmux's `last-window`. It's handled by
+  `local-plugins/last-tab`, which keeps per-workspace tab history from
+  `tab.focused` / `tab.closed` events, so it never jumps to another workspace.
+  herdr's native `last_pane` (global across workspaces) is left unbound; use
+  ctrl+h/j/k/l to move between panes.
 - If a plugin's upstream repo moves or a pinned commit disappears, reinstall
   with `herdr plugin install <owner>/<repo>[/<subdir>]` (no `--ref`) to pick
   up its current default branch, then diff `herdr plugin list` against the
