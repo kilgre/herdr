@@ -31,8 +31,8 @@ next_workspace = "prefix+)"
 settings = "prefix+/"
 goto = "prefix+s"             # jump to any workspace/tab/pane
 
-# direct agent focus: prefix+shift+1 -> agent 1, prefix+shift+2 -> agent 2, etc.
-focus_agent = "prefix+shift+1..9"
+# direct agent focus: alt+1 -> agent 1, alt+2 -> agent 2, etc. (no prefix)
+focus_agent = "alt+1..9"
 
 # tmux-style tab (window) rename
 rename_tab = "prefix+comma"

@@ -66,7 +66,7 @@ else in this directory (`plugins.json`, `session.json`, `*.log`, `*.sock`,
 
 - `config.toml` binds prefix-mode actions in a tmux-like style (`prefix+%` /
   `prefix+"` for splits, `prefix+(`/`prefix+)` for workspace navigation,
-  `prefix+comma` to rename a tab, `prefix+shift+1..9` to jump straight to
+  `prefix+comma` to rename a tab, `alt+1..9` (no prefix) to jump straight to
   agent 1-9, etc.) — read the file's inline comments for the full picture.
 - `prefix+l` toggles to the previously focused **tab in the current
   workspace**, like tmux's `last-window`. It's handled by
